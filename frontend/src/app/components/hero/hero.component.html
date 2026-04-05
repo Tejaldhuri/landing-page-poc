@@ -1,0 +1,29 @@
+<section class="hero-container">
+
+  <div class="left-content">
+    <h3>Task Management And Lists Tool</h3>
+    <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <input type="email" placeholder="name@company.com" formControlName="email"
+        [class.invalid]="form.controls.email.invalid && form.controls.email.touched" />
+      <button type="submit">Try for free</button>
+    </form>
+
+    <div class="logos">
+  <div class="logo-item" *ngFor="let logo of logos">
+    <img [src]="logo" alt="Brand logo" />
+  </div>
+</div>
+  </div>
+
+<div class="right-content">
+
+  <div class="illustration-cards">
+    <img *ngFor="let card of cards(); let i = index"
+         [src]="card"
+         [class]="'card card-' + i" />
+  </div>
+</div>
+
+</section>

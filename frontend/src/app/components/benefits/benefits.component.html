@@ -1,0 +1,21 @@
+<section class="benefits-container">
+  <div class="content-wrapper">
+    <h2 [class.show]="visible()">Key benefits of using task <br> management software</h2>
+
+    <div class="benefits-grid">
+      <div 
+        class="benefit-card" 
+        *ngFor="let benefit of benefits(); let i = index"
+        [class.reveal]="visible()"
+        [style.transitionDelay]="(i * 0.2) + 's'">
+        
+        <div class="icon-holder">
+          <img [src]="benefit.icon" [alt]="benefit.title">
+        </div>
+
+        <h3>{{ benefit.title }}</h3>
+        <p>{{ benefit.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>

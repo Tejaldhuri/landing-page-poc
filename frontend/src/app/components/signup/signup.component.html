@@ -1,0 +1,30 @@
+<section class="signup" [class.visible]="visible()">
+
+  <h2>Sign Up for Exclusive Coupons</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="signup-form" novalidate>
+
+  <div class="form-group">
+    <input
+      type="text"
+      placeholder="Enter your name"
+      formControlName="name"
+      [class.invalid]="form.controls.name.invalid && form.controls.name.touched" />
+  </div>
+
+  <div class="form-group">
+    <input
+      type="email"
+      placeholder="Enter your email"
+      formControlName="email"
+      [class.invalid]="form.controls.email.invalid && form.controls.email.touched" />
+
+    <div *ngIf="form.controls.email.invalid && form.controls.email.touched" class="error">
+      Please enter a valid email address.
+    </div>
+  </div>
+
+  <button type="submit">Subscribe</button>
+
+</form>
+</section>

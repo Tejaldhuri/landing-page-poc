@@ -1,0 +1,39 @@
+<section class="why-section" #whySection>
+  <div class="container">
+    
+    <div class="illustration-side">
+      
+      <div class="graphics-wrapper">
+        <div class="shape-grey-arc"></div>
+        <div  [class.grow]="startGraphics()"></div>
+      </div>
+
+      <div class="cards-holder" style="position: relative; left: -80px; z-index: 10;">
+        <div 
+          *ngFor="let card of cards(); let i = index"
+          class="card {{ card.class }}"
+          [class.burst]="startTextReveal()"
+          [class.animate-float]="startFloating()"
+          [style.animationDelay]="i * 0.3 + 's'">
+          <img [src]="card.src" [alt]="'Card ' + (i + 1)">
+        </div>
+      </div>
+    </div>
+
+    <div class="text-side" [class.reveal]="startTextReveal()">
+      <h2>Why do you need <br> task management <br> software?</h2>
+      
+      <p>
+        Do you waste time organizing sticky notes, searching your email and apps for to-dos, 
+        and figuring out what to work on first? Then you need one solution to prioritize 
+        your tasks, manage your time, and meet your deadlines.
+      </p>
+
+      <a href="#" class="learn-more">
+        LEARN MORE 
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+  </div>
+</section>

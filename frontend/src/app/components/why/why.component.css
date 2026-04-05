@@ -1,0 +1,249 @@
+:host {
+  display: block;
+  background-color: #ffffff !important;
+  width: 100%;
+}
+
+.why-section {
+  position: relative;
+  background-color: #ffffff;
+  padding: 120px 0;
+  overflow: hidden; 
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 70px;
+  padding: 0 0 0 80px; 
+}
+
+.illustration-side {
+  flex: 1.2;
+  position: relative;
+  height: 550px;
+}
+.shape-yellow-blob {
+  position: absolute;
+  top: 50px; 
+  left: -80px; 
+  
+  width: 460px;
+  height: 440px;
+  background-color: #FFC107;
+
+  border-radius: 61% 39% 68% 32% / 34% 53% 47% 66%;
+  
+  transform: rotate(-15deg) scale(0);
+  
+  z-index: 2; 
+  transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.shape-yellow-blob.grow {
+  transform: rotate(-12deg) scale(1);
+}
+
+.shape-grey-arc {
+  position: absolute;
+  top: 60px; 
+  left: -590px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  border: 115px solid #2C3344;
+  z-index: 1; 
+}
+
+.graphics-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.shape-yellow-blob.grow {
+  transform: scale(1);
+}
+
+.cards-holder {
+  position: relative;
+  z-index: 10;
+}
+
+.card {
+  position: absolute;
+  border-radius: 15px;
+  opacity: 1; 
+}
+
+.card img {
+  width: 150%;
+  border-radius: 15px;
+  display: block;
+}
+
+.card-1 {
+  width: 380px;
+  top: 60px;
+  left: 20px;
+  z-index: 10;
+}
+
+.card-2 {
+  width: 260px;
+  top: 220px;
+  left: 260px;
+  z-index: 11; 
+}
+
+@keyframes floatInfinite {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+}
+
+.card.animate-float {
+  animation: floatInfinite 4s ease-in-out infinite;
+}
+
+.text-side {
+  flex: 1;
+  opacity: 1; 
+  transform: translateY(0);
+}
+.text-side.reveal {
+  animation: fadeRise 1.2s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-side h2 {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1a1d23;
+  margin-bottom: 25px;
+}
+
+.text-side p {
+  font-size: 16px;
+  color: #888;
+  line-height: 1.8;
+  margin-bottom: 35px;
+  max-width: 480px;
+}
+
+.learn-more {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 800;
+  color: #111;
+  font-size: 14px;
+}
+
+.arrow {
+  margin-left: 10px;
+  font-size: 20px;
+  color: #3b82f6;
+  transition: transform 0.3s ease;
+}
+
+.learn-more:hover .arrow {
+  transform: translateX(6px);
+}
+
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+  }
+  .text-side p { margin: 0 auto 35px; }
+  .shape-grey-arc, .shape-yellow-blob { left: -50%; transform: scale(0.6); }
+}
+
+.bg-line-svg {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-line-svg line {
+  stroke: #6366f1;
+  stroke-width: 0.5;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.5s ease-in-out;
+}
+
+.bg-line-svg line.draw {
+  stroke-dashoffset: 0;
+}
+
+.shape-yellow-blob {
+  transform: scale(0);
+  transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.shape-yellow-blob.grow {
+  transform: scale(1);
+}
+
+.card {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.5s ease;
+}
+
+.card.burst {
+  opacity: 1;
+  animation: cardBurstEffect 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes cardBurstEffect {
+  0% {
+    transform: scale(0.5) translateY(50px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.card.animate-float {
+  z-index: 20;
+  animation: floatInfinite 4s ease-in-out infinite;
+}
+
+.text-side.reveal h2, 
+.text-side.reveal p, 
+.text-side.reveal .learn-more {
+  animation: fadeRise 0.8s ease forwards;
+}
+
+.text-side.reveal h2 { animation-delay: 0.2s; }
+.text-side.reveal p { animation-delay: 0.4s; }
+.text-side.reveal .learn-more { animation-delay: 0.6s; }
